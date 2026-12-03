@@ -149,99 +149,55 @@ a {
 <div class="container">
 
     <div class="projectHeader">
-        <div class="projectTitle">Modular Push Bar/Rear Jack</div>
+        <div class="projectTitle">Rubik's Skewb Solving Robot</div>
         <div class="projectDesc">
-            In recent history, our team has not been able to build a push bar which can last more than one year because of changes with the car or general fatigue.
-            Aiming to reduce work and spending in the future, I aimed to create a push bar which fits a couple criteria:
+            October 2025 – December 2025 · SolidWorks, 3D printing, C++
             <ul>
-                <li>Modular design to modify according to future cars and to make it easily transportable</li>
-                <li>Can push the bar with minimal difficulty</li>
-                <li>Is easy to align with the car</li>
-                <li>Can jack the car up for long periods of time with minimal fatigue</li>
-                <li>Is compliant with FSAE rules</li>
+                <li>Designed a full CAD assembly with custom printed components and imported VEX Robotics hardware</li>
+                <li>Integrated distance, optical, and touch sensors for reliable cube installation and orientation detection</li>
+                <li>Developed startup and emergency shutdown procedures to reduce setup and user-error risks</li>
             </ul>
         </div>
     </div>
 
     <div class="update">
-        <div class="updateTitle">Initial Concept</div>
-
+        <div class="updateTitle">Mechanical Design</div>
         <p>
-            Last year's structure (which was still intact) looked fairly bulky, and I made an attempt to reduce the mass while still combatting fatigue.
-            While I eventually realized there was no way that 1 piece of tubing could withstand the weight of the car,
-            I learned a lot about bending strength.
+            Designed more than 10 custom 3D-printed parts to stabilize motors and support sensors. SolidWorks was used to package the mechanism and tune component locations for repeatable operation.
         </p>
-
         <div class="imageGrid">
             <div class="imageCard">
-                <img src="../../graphics/push bar/push_bar_calcs.jpeg">
-                <div class="caption">Calculations for hardpoints to hit</div>
+                <img src="../../graphics/skewb.png" alt="Skewb solving robot">
+                <div class="caption">Full robot assembly</div>
             </div>
-
             <div class="imageCard">
-                <img src="../../graphics/push bar/push_bar_cad1.png">
-                <div class="caption">Initial CAD</div>
+                <img src="../../graphics/scrolling/skewb.png" alt="Skewb robot prototype">
+                <div class="caption">Prototype and component packaging</div>
             </div>
         </div>
     </div>
 
     <div class="update">
-        <div class="updateTitle">Major design update</div>
-
+        <div class="updateTitle">Controls and Sensor Integration</div>
         <p>
-            After some iterative FEA, it was determined that the frame from last year's design could be reused,
-            with some small modifications to make the design more modular and usable. A shame the team's documentation wasn't better or
-            it would have saved me some time here, but it was still a good learning opportunity.
-            Major changes that were made:
-            <ul>
-            <li>lots of hand calcs and FEA with Ansys to spec the wheels</li>
-            <li>lighter and faster to use fire extinguisher holder</li>
-            <li>removable handle for easier transportation (also specced with FEA)</li>
-            <li>more robust mounting of the wheels due to concerns from last year</li>
-            <li>modular claw design to ensure compatability with future cars</li>
-            </ul>
+            Tuned and repositioned VEX IQ components to account for lighting variation and human installation error. Printed motor supports increased motor accuracy by 64%, while startup procedures verified proper cube placement before movement.
         </p>
-
         <div class="imageGrid">
             <div class="imageCard">
-                <img src="../../graphics/push bar/new_cad.png">
-                <div class="caption">First revision of final design</div>
+                <img src="../../graphics/skewb.heif" alt="Skewb robot in operation">
+                <div class="caption">Sensor and motor system in operation</div>
             </div>
-
-            <div class="imageCard">
-                <img src="../../graphics/push bar/paint_removed.png">
-                <div class="caption">Hours of removing paint from the old frame</div>
-            </div>
-
-            <div class="imageCard">
-                <img src="../../graphics/push bar/frame_fea.png">
-                <div class="caption">Validated the old geometry</div>
-            </div>
+            <video autoplay loop muted playsinline style="width:100%; max-height:300px; object-fit:contain; background:#e5f2f1;">
+                <source src="../../graphics/skewb_demo.mp4" type="video/mp4">
+            </video>
         </div>
     </div>
 
     <div class="update">
-        <div class="updateTitle">Manufacturing!</div>
-
+        <div class="updateTitle">Results</div>
         <p>
-            Add more progress updates as you go.
+            The robot solved the Skewb in as little as 13 seconds, achieved an approximately 80% solve rate, and reached 90% sensor consistency across varied environments.
         </p>
-
-        <div class="imageGrid">
-            <div class="imageCard">
-                <img src="../../graphics/push bar/claw_welds.png">
-                <div class="caption">claw welds (done by me!)</div>
-            </div>
-            <div class="imageCard">
-                <img src="../../graphics/push bar/drilling_jig.png">
-                <div class="caption">jig to drill the holes</div>
-            </div>
-            <div class="imageCard">
-                <img src="../../graphics/push bar/final_mfg.png">
-                <div class="caption">Final manufactured product!</div>
-            </div>
-            </div>
-        </div>
     </div>
 
 </div>

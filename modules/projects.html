@@ -111,6 +111,23 @@
             padding: 1.5rem;
         }
 
+        .viewProject {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 0.65rem 1rem;
+            border-radius: 8px;
+            background: #0f766e;
+            color: white;
+            font-size: 0.9rem;
+            font-weight: bold;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+
+        .fade a:hover .viewProject {
+            background: #115e59;
+            transform: translateX(3px);
+        }
+
         .projectTitle {
             font-size: 1.3rem;
             margin: 0 0 0.3rem 0;
@@ -224,6 +241,54 @@
             </div>
         </a>
 
+        <!-- Cooling Test Bench -->
+        <a href="projects/cooling_test_bench.html">
+            <div class="project">
+                <img src="../graphics/UWFE/rad1.jpeg" alt="Radiator cooling test bench">
+
+                <div class="projectContent">
+                    <h2 class="projectTitle">
+                        Radiator Cooling Test Bench
+                    </h2>
+
+                    <p class="skills">
+                        Arduino, C++, DAQ, Testing, Troubleshooting
+                    </p>
+
+                    <ul>
+                        <li>Designed a 4-sensor Arduino DAQ and wrote the acquisition code</li>
+                        <li>Built multiple mock-loop configurations for six radiator candidates</li>
+                        <li>Measured pressure drop and heat rejection across 12 tests</li>
+                    </ul>
+                    <span class="viewProject">View Project →</span>
+                </div>
+            </div>
+        </a>
+
+        <!-- Differential Optimization -->
+        <a href="projects/differential_optimization.html">
+            <div class="project">
+                <img src="../graphics/test bench/test_bench_CAD.png" alt="Differential optimization test setup">
+
+                <div class="projectContent">
+                    <h2 class="projectTitle">
+                        Limited-Slip Differential Optimization
+                    </h2>
+
+                    <p class="skills">
+                        MATLAB, Vehicle Dynamics, Ansys, Empirical Testing
+                    </p>
+
+                    <ul>
+                        <li>Swept 50+ ramp-angle and preload combinations</li>
+                        <li>Improved simulated lap time by 0.5%</li>
+                        <li>Reduced differential assembly mass by 15% while maintaining structural safety factors</li>
+                    </ul>
+                    <span class="viewProject">View Project →</span>
+                </div>
+            </div>
+        </a>
+
         <!-- Skewb -->
         <a href="projects/skewb.html">
             <div class="project">
@@ -258,81 +323,82 @@
         </a>
 
         <!-- Duosingo -->
-        <div class="project">
-            <video autoplay loop muted playsinline>
-                <source src="../graphics/duosingo.mp4" type="video/mp4">
-            </video>
+        <a href="projects/duosingo.html">
+            <div class="project">
+                <img src="../graphics/scrolling/FRC.JPG" alt="Spark Youth Robotics FRC robot">
 
-            <div class="projectContent">
-                <h2 class="projectTitle">
-                    Duosingo - Language Learning App
-                </h2>
+                <div class="projectContent">
+                    <h2 class="projectTitle">
+                        FRC Robot — Spark Youth Robotics 8729
+                    </h2>
 
-                <p class="skills">
-                    Python, Git, APIs, AI
-                </p>
+                    <p class="skills">
+                        SolidWorks, Onshape, Drivetrain, Intake, Elevator
+                    </p>
 
-                <ul>
-                    <li>
-                        Performed phonetic comparison using a pre-trained AI model to evaluate user performance
-                    </li>
-
-                    <li>
-                        Developed an autonomous translated lyric video generator using APIs
-                    </li>
-                </ul>
+                    <ul>
+                        <li>
+                            Led 30+ students through design, prototyping, and 14-week manufacturing of a multi-mechanism robot
+                        </li>
+                        <li>
+                            Improved overall robot performance by 52% and placed 18th at the provincial championship
+                        </li>
+                    </ul>
+                </div>
             </div>
-        </div>
+        </a>
 
         <!-- Binary Counter -->
+        <a href="projects/binary_counter.html">
         <div class="project">
-            <video autoplay loop muted playsinline>
-                <source src="../graphics/binary_counter.mp4" type="video/mp4">
-            </video>
+            <img src="../graphics/nokia.png" alt="Nokia network infrastructure project">
 
             <div class="projectContent">
                 <h2 class="projectTitle">
-                    Arduino Binary Counter
+                    Nokia Data Analysis Tool
                 </h2>
 
                 <p class="skills">
-                    Arduino IDE, Breadboarding, C++
+                    Python, SQL, Statistical Analysis
                 </p>
 
                 <ul>
                     <li>
-                        Built a counter with up/down inputs displaying binary output on LEDs
+                        Optimized 100k+ node datasets by selectively applying statistical distance metrics
+                    </li>
+                    <li>
+                        Automated runtime-data collection to save 50+ hours of manual testing
                     </li>
                 </ul>
             </div>
         </div>
+        </a>
 
         <!-- Paragon -->
+        <a href="projects/paragon.html">
         <div class="project">
-            <video autoplay loop muted playsinline>
-                <source src="../graphics/PARAGON_Demo.mp4" type="video/mp4">
-            </video>
+            <div class="placeholder">Test Engineering Automation</div>
 
             <div class="projectContent">
                 <h2 class="projectTitle">
-                    Paragon – Python Video Game
+                    Python Test &amp; Data Processing Automation
                 </h2>
 
                 <p class="skills">
-                    Python, Git, OOP
+                    Python, Data Processing, Test Automation
                 </p>
 
                 <ul>
                     <li>
-                        Developed an educational story game using Pygame
+                        Redesigned a test-data processing system to reduce processing time by 90%
                     </li>
-
                     <li>
-                        Implemented collision systems and interactive world mechanics
+                        Created new scripts and standardized procedures while replacing manual processing
                     </li>
                 </ul>
             </div>
         </div>
+        </a>
 
     </div>
 
