@@ -1,335 +1,412 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<title>Push Bar</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modular Push Bar / Rear Jack — Robert Vigneron</title>
 
-<style>
-body {
-    margin: 0;
-    font-family: Arial, Helvetica, sans-serif;
-    background-color: #f7f9f8;
-    color: #1a1a1a;
-}
-
-a {
-    color: #0f766e;
-    text-decoration: none;
-}
-
-/* ---------- Top Bar ---------- */
-#Links {
-    padding: 1.2rem 1.5rem;
-    background: #0F766E;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-#centerButtons img {
-    width: 36px;
-    margin-right: 12px;
-    filter: brightness(0) invert(1);
-}
-
-#back {
-    color: white;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-/* ---------- Layout ---------- */
-.container {
-    max-width: 1000px;
-    margin: 0 auto;
-    padding: 1.5rem 1.5rem;
-}
-
-/* ---------- Header ---------- */
-.projectHeader {
-    margin-bottom: 1.5rem;
-}
-
-.projectTitle {
-    font-size: 2rem;
-    color: #0f766e;
-    margin-bottom: 0.4rem;
-}
-
-.projectDesc {
-    font-size: 0.95rem;
-    color: #444;
-}
-
-/* ---------- Update Section ---------- */
-.update {
-    background: white;
-    border-radius: 14px;
-    padding: 1.2rem;
-    margin-bottom: 1.5rem;
-    box-shadow: 0 6px 16px rgba(0,0,0,0.07);
-}
-
-.updateTitle {
-    font-size: 1.1rem;
-    font-weight: bold;
-    margin-bottom: 0.3rem;
-    color: #0f766e;
-}
-
-.updateDate {
-    font-size: 0.8rem;
-    color: #777;
-    margin-bottom: 0.8rem;
-}
-
-/* ---------- Text ---------- */
-.update p {
-    line-height: 1.45;
-    margin-bottom: 0.8rem;
-}
-
-/* ---------- Image Grid ---------- */
-.imageGrid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 0.8rem;
-}
-
-.imageCard {
-    background: #f1f5f4;
-    border-radius: 10px;
-    overflow: hidden;
-    text-align: center;
-}
-
-.imageCard img {
-    width: 100%;
-    height: 200px;
-    object-fit: contain;
-    background-color: #e5f2f1;
-
-    cursor: pointer;
-    transition: transform 0.2s ease;
-}
-
-.imageCard img:hover {
-    transform: scale(1.02);
-}
-
-.caption {
-    font-size: 0.8rem;
-    padding: 0.4rem;
-    color: #444;
-}
-
-/* ---------- Image Popup ---------- */
-#imageModal {
-    display: none;
-    position: fixed;
-    z-index: 9999;
-    inset: 0;
-    background: rgba(0,0,0,0.85);
-
-    justify-content: center;
-    align-items: center;
-    padding: 2rem;
-}
-
-#imageModal img {
-    max-width: 95%;
-    max-height: 90%;
-    border-radius: 12px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
-    background: white;
-}
-
-#closeModal {
-    position: absolute;
-    top: 20px;
-    right: 30px;
-    font-size: 2.5rem;
-    color: white;
-    cursor: pointer;
-    font-weight: bold;
-}
-
-/* ---------- Responsive ---------- */
-@media (max-width: 600px) {
-    .projectTitle {
-        font-size: 1.6rem;
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
     }
 
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #f6f4ef;
+      color: #242422;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: #0f766e;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* ---------- Top Bar ---------- */
+    #Links {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      padding: 0.9rem 2rem;
+      background: #242422;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    #centerButtons {
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+    }
+
+    #centerButtons img {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+      filter: brightness(0) invert(1);
+      opacity: 0.88;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    #centerButtons img:hover {
+      opacity: 1;
+      transform: translateY(-1px);
+    }
+
+    #back {
+      color: #d6d3cd;
+      font-size: 0.92rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    #back:hover {
+      color: #ffffff;
+    }
+
+    /* ---------- Layout ---------- */
     .container {
-        padding: 1rem;
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 2.25rem 1.75rem 3.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
     }
-}
-</style>
+
+    /* ---------- Header ---------- */
+    .projectHeader {
+      background: #fcfbf8;
+      border-radius: 12px;
+      border: 1px solid #e4dfd5;
+      padding: 1.6rem 1.75rem;
+    }
+
+    .projectTitle {
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: #1f1f1d;
+      margin: 0 0 0.35rem 0;
+      letter-spacing: -0.02em;
+    }
+
+    .projectMeta {
+      color: #0f766e;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .projectDesc {
+      font-size: 1rem;
+      color: #57534e;
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    /* ---------- Update Section ---------- */
+    .update {
+      background: #fcfbf8;
+      border-radius: 12px;
+      border: 1px solid #e4dfd5;
+      padding: 1.45rem 1.65rem;
+      margin: 0;
+    }
+
+    .updateTitle {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 0 0 0.65rem 0;
+      color: #1f1f1d;
+      padding-left: 0.7rem;
+      border-left: 4px solid #0f766e;
+    }
+
+    .update p {
+      line-height: 1.5;
+      font-size: 0.96rem;
+      color: #292524;
+      margin: 0 0 0.95rem 0;
+    }
+
+    .update ul {
+      padding-left: 1.25rem;
+      margin: 0 0 1.1rem 0;
+    }
+
+    .update li {
+      margin-bottom: 0.4rem;
+      line-height: 1.45;
+      color: #292524;
+      font-size: 0.95rem;
+    }
+
+    .update li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* ---------- Image Grid ---------- */
+    .imageGrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+
+    .imageCard {
+      background: #ebe6dc;
+      border-radius: 10px;
+      border: 1px solid #e4dfd5;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .imageCard img {
+      width: 100%;
+      height: 220px;
+      object-fit: contain;
+      background-color: #ebe6dc;
+      display: block;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .imageCard img:hover {
+      transform: scale(1.02);
+    }
+
+    .caption {
+      font-size: 0.85rem;
+      padding: 0.6rem 0.75rem;
+      text-align: center;
+      color: #57534e;
+      background: #fcfbf8;
+      border-top: 1px solid #e4dfd5;
+      margin-top: auto;
+    }
+
+    /* ---------- Image Popup ---------- */
+    #imageModal {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      inset: 0;
+      background: rgba(36, 36, 34, 0.9);
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+    }
+
+    #imageModal img {
+      max-width: 95%;
+      max-height: 92%;
+      border-radius: 12px;
+      background: #fcfbf8;
+      border: 1px solid #e4dfd5;
+      object-fit: contain;
+    }
+
+    #closeModal {
+      position: absolute;
+      top: 18px;
+      right: 28px;
+      font-size: 2.4rem;
+      color: #ffffff;
+      cursor: pointer;
+      font-weight: bold;
+      line-height: 1;
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 900px) {
+      #Links {
+        padding: 0.8rem 1.25rem;
+      }
+
+      .container {
+        padding: 1.5rem 1.25rem 2.75rem;
+        gap: 1.25rem;
+      }
+
+      .projectTitle {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<div id="Links">
+  <div id="Links">
     <div id="centerButtons">
-        <a href="../resume.pdf"><img src="../../graphics/resume.png"></a>
-        <a href="https://github.com/robertvign"><img src="../../graphics/github.png"></a>
-        <a href="https://www.linkedin.com/in/robert-vigneron-702592268/">
-            <img src="../../graphics/linkedin.png">
-        </a>
+      <a href="../../resume.pdf"><img src="../../graphics/resume.png" alt="Resume"></a>
+      <a href="https://github.com/robertvign"><img src="../../graphics/github.png" alt="GitHub"></a>
+      <a href="https://www.linkedin.com/in/robert-vigneron-702592268/">
+        <img src="../../graphics/linkedin.png" alt="LinkedIn">
+      </a>
     </div>
 
-    <div id="back" onclick="document.location='../projects.html'">
-        ← back
+    <div id="back" onclick="document.location='../../index.html#projects'">
+      &larr; back
     </div>
-</div>
+  </div>
 
-<div class="container">
+  <div class="container">
 
     <div class="projectHeader">
-        <div class="projectTitle">Modular Push Bar/Rear Jack</div>
-
-        <div class="projectDesc">
-            With this project, I aimed to create a mechanism which can: 1. jack the car up to full wheel rebound, and 2. allow 2 people to push the car without touching it, as per rules.
-        </div>
+      <h1 class="projectTitle">Modular Push Bar / Rear Jack</h1>
+      <div class="projectMeta">UW Formula Electric &bull; SolidWorks, Ansys, Welding, Assembly &bull; Feb 2026 &ndash; Mar 2026</div>
+      <p class="projectDesc">
+        With this project, I aimed to create a mechanism which can: 1. jack the car up to full wheel rebound, and 2. allow 2 people to push the car without touching it, as per rules.
+      </p>
     </div>
 
     <div class="update">
-        <div class="updateTitle">Initial Concept</div>
+      <h2 class="updateTitle">Initial Concept</h2>
 
-        <p>
-            Last year's structure (which was still intact) looked fairly bulky, and I made an attempt to reduce the mass while still combatting fatigue.
-            While I eventually realized there was no way that 1 piece of tubing could withstand the weight of the car,
-            I learned a lot about bending strength. I iterated on the tube wall thickness and some aspects of the lower geometry using ansys workbench.
-        </p>
+      <p>
+        Last year's structure (which was still intact) looked fairly bulky, and I made an attempt to reduce the mass while still combatting fatigue.
+        While I eventually realized there was no way that 1 piece of tubing could withstand the weight of the car,
+        I learned a lot about bending strength. I iterated on the tube wall thickness and some aspects of the lower geometry using Ansys Workbench.
+      </p>
 
-        <div class="imageGrid">
-            <div class="imageCard">
-                <img src="../../graphics/push bar/push_bar_calcs.jpeg">
-                <div class="caption">Calculations for hardpoints to hit</div>
-            </div>
-
-            <div class="imageCard">
-                <img src="../../graphics/push bar/push_bar_cad1.png">
-                <div class="caption">Initial CAD</div>
-            </div>
+      <div class="imageGrid">
+        <div class="imageCard">
+          <img src="../../graphics/push bar/push_bar_calcs.jpeg" alt="Calculations for hardpoints to hit">
+          <div class="caption">Calculations for hardpoints to hit</div>
         </div>
+
+        <div class="imageCard">
+          <img src="../../graphics/push bar/push_bar_cad1.png" alt="Initial CAD">
+          <div class="caption">Initial CAD</div>
+        </div>
+      </div>
     </div>
 
     <div class="update">
-        <div class="updateTitle">Major design update</div>
+      <h2 class="updateTitle">Major Design Update</h2>
 
-        <p>
-            After some iterative FEA, it was determined that the frame from last year's design could be reused,
-            with some small modifications to make the design more modular and usable.
-        </p>
+      <p>
+        After some iterative FEA, it was determined that the frame from last year's design could be reused,
+        with some small modifications to make the design more modular and usable.
+      </p>
 
-        <ul>
-            <li>lots of hand calcs and FEA with Ansys to spec the wheels</li>
-            <li>lighter and faster to use fire extinguisher holder</li>
-            <li>removable handle for easier transportation (also specced with FEA)</li>
-            <li>more robust mounting of the wheels due to concerns from last year</li>
-            <li>modular claw design to ensure compatibility with future cars</li>
-        </ul>
+      <ul>
+        <li>Hand calculations and FEA with Ansys to spec the wheels</li>
+        <li>Lighter and faster-to-use fire extinguisher holder</li>
+        <li>Removable handle for easier transportation (also specced with FEA)</li>
+        <li>More robust mounting of the wheels due to concerns from last year</li>
+        <li>Modular claw design to ensure compatibility with future cars</li>
+      </ul>
 
-        <div class="imageGrid">
-            <div class="imageCard">
-                <img src="../../graphics/push bar/new_cad.png">
-                <div class="caption">First revision of final design</div>
-            </div>
-
-            <div class="imageCard">
-                <img src="../../graphics/push bar/paint_removed.png">
-                <div class="caption">Hours of removing paint from the old frame</div>
-            </div>
-
-            <div class="imageCard">
-                <img src="../../graphics/push bar/frame_fea.png">
-                <div class="caption">Validated the old geometry</div>
-            </div>
+      <div class="imageGrid">
+        <div class="imageCard">
+          <img src="../../graphics/push bar/new_cad.png" alt="First revision of final design">
+          <div class="caption">First revision of final design</div>
         </div>
+
+        <div class="imageCard">
+          <img src="../../graphics/push bar/paint_removed.png" alt="Removing paint from old frame">
+          <div class="caption">Hours of removing paint from the old frame</div>
+        </div>
+
+        <div class="imageCard">
+          <img src="../../graphics/push bar/frame_fea.png" alt="FEA validation of old geometry">
+          <div class="caption">Validated the old geometry</div>
+        </div>
+      </div>
     </div>
 
     <div class="update">
-        <div class="updateTitle">Manufacturing!</div>
+      <h2 class="updateTitle">Manufacturing</h2>
 
-        <p>
-            Finally diving into the manufacturing — this meant modifying the old frame and creating the new parts to be added.
-        </p>
+      <p>
+        Diving into manufacturing — modifying the old frame and fabricating the new parts to be added.
+      </p>
 
-        <div class="imageGrid">
-            <div class="imageCard">
-                <img src="../../graphics/push bar/claw_welds.png">
-                <div class="caption">Claw welds (done by me!)</div>
-            </div>
-
-            <div class="imageCard">
-                <img src="../../graphics/push bar/drilling_jig.png">
-                <div class="caption">Jig to drill the holes</div>
-            </div>
-
-            <div class="imageCard">
-                <img src="../../graphics/push bar/final_mfg.png">
-                <div class="caption">Final manufactured product!</div>
-            </div>
+      <div class="imageGrid">
+        <div class="imageCard">
+          <img src="../../graphics/push bar/claw_welds.png" alt="Claw welds">
+          <div class="caption">Claw welds (done by me!)</div>
         </div>
+
+        <div class="imageCard">
+          <img src="../../graphics/push bar/drilling_jig.png" alt="Drilling jig">
+          <div class="caption">Jig to drill the holes</div>
+        </div>
+
+        <div class="imageCard">
+          <img src="../../graphics/push bar/final_mfg.png" alt="Final manufactured product">
+          <div class="caption">Final manufactured product!</div>
+        </div>
+      </div>
     </div>
 
     <div class="update">
-        <div class="updateTitle">Final touches</div>
+      <h2 class="updateTitle">Final Touches</h2>
 
-        <p>
-            With the push bar now functional, some finishing touches were all that remained.
-            It was painted to improve appearance, and the fire extinguisher was repositioned so the bar could stand on its own without compromising accessibility.
-        </p>
+      <p>
+        With the push bar now functional, some finishing touches were all that remained.
+        It was painted to improve appearance, and the fire extinguisher was repositioned so the bar could stand on its own without compromising accessibility.
+      </p>
 
-        <div class="imageGrid">
-            <div class="imageCard">
-                <img src="../../graphics/push bar/paint.jpeg">
-                <div class="caption">Painting</div>
-            </div>
-
-            <div class="imageCard">
-                <img src="../../graphics/push bar/extinguisher.jpeg">
-                <div class="caption">Fire extinguisher placement modification</div>
-            </div>
-
-            <div class="imageCard">
-                <img src="../../graphics/push bar/push_bar_use.jpg">
-                <div class="caption">In use at comp!</div>
-            </div>
+      <div class="imageGrid">
+        <div class="imageCard">
+          <img src="../../graphics/push bar/paint.jpeg" alt="Painting the push bar">
+          <div class="caption">Painting</div>
         </div>
+
+        <div class="imageCard">
+          <img src="../../graphics/push bar/extinguisher.jpeg" alt="Fire extinguisher placement modification">
+          <div class="caption">Fire extinguisher placement modification</div>
+        </div>
+
+        <div class="imageCard">
+          <img src="../../graphics/push bar/push_bar_use.jpg" alt="Push bar in use at competition">
+          <div class="caption">In use at comp!</div>
+        </div>
+      </div>
     </div>
 
-</div>
+  </div>
 
-<!-- Image Modal -->
-<div id="imageModal">
+  <!-- Image Modal -->
+  <div id="imageModal">
     <span id="closeModal">&times;</span>
-    <img id="modalImage" src="">
-</div>
+    <img id="modalImage" src="" alt="Expanded view">
+  </div>
 
-<script>
-const modal = document.getElementById("imageModal");
-const modalImg = document.getElementById("modalImage");
-const closeBtn = document.getElementById("closeModal");
+  <script>
+    const modal = document.getElementById("imageModal");
+    const modalImg = document.getElementById("modalImage");
+    const closeBtn = document.getElementById("closeModal");
 
-document.querySelectorAll(".imageCard img").forEach(img => {
-    img.addEventListener("click", () => {
+    document.querySelectorAll(".imageCard img").forEach(img => {
+      img.addEventListener("click", () => {
         modal.style.display = "flex";
         modalImg.src = img.src;
+        modalImg.alt = img.alt;
+      });
     });
-});
 
-closeBtn.addEventListener("click", () => {
-    modal.style.display = "none";
-});
+    closeBtn.addEventListener("click", () => {
+      modal.style.display = "none";
+    });
 
-modal.addEventListener("click", (e) => {
-    if (e.target === modal) {
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) {
         modal.style.display = "none";
-    }
-});
-</script>
+      }
+    });
+  </script>
 
 </body>
 </html>

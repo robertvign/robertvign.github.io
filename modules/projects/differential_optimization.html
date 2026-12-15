@@ -1,21 +1,218 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<title>Differential Optimization</title>
-<style>
-body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f7f9f8;color:#1a1a1a}a{color:#0f766e;text-decoration:none}#Links{padding:1.2rem 1.5rem;background:#0F766E;display:flex;justify-content:space-between;align-items:center}#centerButtons img{width:36px;margin-right:12px;filter:brightness(0) invert(1)}#back{color:white;font-weight:600;cursor:pointer}.container{max-width:1000px;margin:auto;padding:1.5rem}.projectHeader{margin-bottom:1.5rem}.projectTitle{font-size:2rem;color:#0f766e;margin-bottom:.4rem}.projectDesc{font-size:.95rem;color:#444}.update{background:white;border-radius:14px;padding:1.2rem;margin-bottom:1.5rem;box-shadow:0 6px 16px rgba(0,0,0,.07)}.updateTitle{font-size:1.1rem;font-weight:bold;margin-bottom:.3rem;color:#0f766e}.update p,.update li{line-height:1.45}.imageGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.8rem}.imageCard{background:#f1f5f4;border-radius:10px;overflow:hidden;text-align:center}.imageCard img{width:100%;height:200px;object-fit:contain;background:#e5f2f1}.caption{font-size:.8rem;padding:.4rem;color:#444}@media(max-width:600px){.projectTitle{font-size:1.6rem}.container{padding:1rem}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Limited-Slip Differential Optimization — Robert Vigneron</title>
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #f6f4ef;
+      color: #242422;
+      line-height: 1.55;
+    }
+
+    a {
+      color: #0f766e;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      padding: 0.9rem 2rem;
+      background: #242422;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .topbar a {
+      color: #d6d3cd;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    .topbar a:hover {
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2.5rem 1.75rem 4rem;
+    }
+
+    .header-card {
+      background: #fcfbf8;
+      border: 1px solid #e4dfd5;
+      border-radius: 12px;
+      padding: 1.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    h1 {
+      margin: 0 0 0.4rem 0;
+      font-size: 2rem;
+      color: #1f1f1d;
+      letter-spacing: -0.02em;
+    }
+
+    .meta {
+      color: #0f766e;
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-bottom: 1rem;
+    }
+
+    .summary {
+      margin: 0;
+      color: #292524;
+    }
+
+    .block {
+      background: #fcfbf8;
+      border: 1px solid #e4dfd5;
+      border-radius: 12px;
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 1.35rem;
+    }
+
+    h2 {
+      margin: 0 0 0.85rem 0;
+      font-size: 1.25rem;
+      color: #1f1f1d;
+      padding-left: 0.65rem;
+      border-left: 3px solid #0f766e;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 1.25rem;
+    }
+
+    li {
+      margin-bottom: 0.5rem;
+      color: #292524;
+    }
+
+    li:last-child {
+      margin-bottom: 0;
+    }
+
+    .media-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    .media-card {
+      background: #ebe6dc;
+      border: 1px solid #e4dfd5;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .media-card img {
+      width: 100%;
+      max-height: 460px;
+      object-fit: contain;
+      display: block;
+      padding: 0.75rem;
+      background: #fcfbf8;
+    }
+
+    .media-caption {
+      background: #fcfbf8;
+      border-top: 1px solid #e4dfd5;
+      padding: 0.6rem 0.85rem;
+      font-size: 0.86rem;
+      color: #57534e;
+    }
+  </style>
 </head>
+
 <body>
-<div id="Links"><div id="centerButtons"><a href="../../resume.pdf"><img src="../../graphics/resume.png" alt="Resume"></a><a href="https://github.com/robertvign"><img src="../../graphics/github.png" alt="GitHub"></a><a href="https://www.linkedin.com/in/robert-vigneron-702592268/"><img src="../../graphics/linkedin.png" alt="LinkedIn"></a></div><div id="back" onclick="document.location='../projects.html'">← back</div></div>
-<div class="container">
-<div class="projectHeader"><div class="projectTitle">Limited-Slip Differential Optimization</div><div class="projectDesc">UW Formula Electric · MATLAB, vehicle dynamics, empirical testing, Ansys
-<ul><li>Modeled actual and ideal differential behavior using a custom MATLAB vehicle-dynamics model</li><li>Swept more than 50 ramp-angle and preload combinations to identify higher-performing configurations</li><li>Replaced estimated clutch, spring, oil, and breakaway parameters with empirically measured values</li><li>Structurally optimized differential components to reduce assembly mass while preserving required strength</li></ul></div></div>
-<div class="update"><div class="updateTitle">Vehicle Dynamics Modeling</div><p>Developed a MATLAB model of the team's custom limited-slip differential and compared its predicted behavior with an ideal vehicle response. Empirical test results were incorporated to isolate the effects of ramp angles, preload, clutch friction, and breakaway torque.</p><div class="imageGrid"><div class="imageCard"><img src="../../graphics/real_bench.jpg" alt="Differential test bench used for empirical characterization"><div class="caption">Static differential characterization bench</div></div><div class="imageCard"><img src="../../graphics/test bench/test_bench_CAD.png" alt="Test bench CAD"><div class="caption">Test method and bench geometry</div></div></div></div>
-<div class="update"><div class="updateTitle">Differential Parameter Sweeps</div><p>Swept more than 50 combinations of differential ramp angle and preload, using the vehicle model to estimate lap-time performance. The work showed that ramp angle and preload could be selected from measured physical behavior rather than assumptions, producing a 0.5% simulated lap-time improvement.</p></div>
-<div class="update"><div class="updateTitle">Structural Optimization</div><p>Used Ansys to structurally optimize more than 10 differential components and reduce differential assembly mass by 15%. The analysis maintained a safety factor of at least 3 under maximum motor torque while accounting for manufacturability and the team's machining constraints.</p><div class="imageGrid"><div class="imageCard"><img src="../../graphics/test bench/extrusions.png" alt="Differential test fixture components"><div class="caption">Precision-machined test fixture components</div></div></div></div>
-<div class="update"><div class="updateTitle">Empirical Validation</div><p>Built a repeatable test process to measure breakaway torque, clutch behavior, spring wear, fastener effects, and oil sealing performance. The resulting values improved model fidelity and informed both future differential geometry and assembly procedures.</p></div>
-</div>
+
+  <header class="topbar">
+    <a href="../../index.html#projects">&larr; Back to Portfolio</a>
+    <a href="../../index.html#experience">Experience</a>
+  </header>
+
+  <main class="container">
+
+    <section class="header-card">
+      <h1>Limited-Slip Differential Optimization</h1>
+      <div class="meta">UW Formula Electric &bull; MATLAB, Vehicle Dynamics, Empirical Testing &bull; IN PROGRESS</div>
+      <p class="summary">
+        Optimization framework for tuning UW Formula Electric's limited-slip differential (LSD) across a lap by comparing actual differential state against an ideal target state using helper functions, a stripped-down OpenLAP loop, and a steering cost function.
+      </p>
+    </section>
+
+    <section class="block">
+      <h2>Why This Approach?</h2>
+      <ul>
+        <li>A full lap-time simulation that directly accounts for torque-bias ratio (TBR) was considered first, but calculating LSD behavior requires knowing the car's behavior while predicting car behavior depends on the LSD state—creating a circular dependency.</li>
+        <li>To avoid that loop, the wrapper evaluates actual vs. ideal differential states along the lap and scores mismatches using a cost function that penalizes oversteer and understeer.</li>
+      </ul>
+    </section>
+
+    <section class="block">
+      <h2>System Architecture &amp; Outline</h2>
+      <ul>
+        <li><strong>LSD Model (Helper):</strong> Takes applied motor torque, wheel-to-wheel torque difference, and ramp angle—built from calculations in the 2019 spreadsheet and cross-checked against online references—to output the current differential state.</li>
+        <li><strong>Contact Patch Load (CPL) Calculator (Helper):</strong> Translates the suspension motion ratio spreadsheet into MATLAB. Takes lateral acceleration (Ay), longitudinal acceleration (Ax), and vehicle speed to compute rear-left and rear-right CPL, then pairs CPL with a simplified tire model and friction coefficient to find max tire force and convert it into max wheel shaft torque for left and right.</li>
+        <li><strong>Ideal Diff State Decider (Helper):</strong> Takes Ax, Ay, applied torque, and inner wheel maximum torque to output the target differential state at a given point on the lap.</li>
+        <li><em>Note: The LSD model, CPL calculator, and ideal diff state decider are all detailed in the preliminary calculations section.</em></li>
+        <li><strong>Simplified OpenLAP:</strong> A streamlined version of OpenLAP stripped down to only the necessary calculations (no plotting overhead). Integrates the helper functions to compute the <strong>ideal</strong> vs. <strong>actual</strong> differential state at every point on the lap.</li>
+        <li><strong>Optimization Wrapper &amp; Cost Function:</strong> Sweeps a range of ramp angles through the simplified OpenLAP helper to identify where actual and ideal states align or diverge, then passes those points into a cost function that penalizes oversteer and understeer (cost function logic is outlined in preliminary calculations; tuning/validation still in progress).</li>
+        <li><strong>Track Visualizer:</strong> Plots ideal vs. actual differential states along the track coordinates to inspect state transitions and sanity-check behavior point by point.</li>
+      </ul>
+    </section>
+
+    <section class="block">
+      <h2>Visuals</h2>
+      <div class="media-grid">
+        <div class="media-card">
+          <img src="../../graphics/optimization/graphs_1.png" alt="Differential tuning velocity loss sweep and ideal state track map">
+          <div class="media-caption">
+            <strong>graphs_1:</strong> Sweep of acceleration ramp angles showing total speed loss alongside wheel spin and understeer drag components (left), paired with a track map of the ideal differential state (right)[cite: 12].
+          </div>
+        </div>
+        <div class="media-card">
+          <img src="../../graphics/optimization/graphs_2.png" alt="Visual sanity check comparing ideal vs actual differential state along track">
+          <div class="media-caption">
+            <strong>graphs_2:</strong> Point-by-point track comparison of ideal differential state (top) versus actual LSD model state (bottom) for a given setup[cite: 13].
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>Next Steps [IN PROGRESS]</h2>
+      <ul>
+        <li>Validate the oversteer/understeer cost function with further vehicle dynamics research [IN PROGRESS]</li>
+        <li>Improve the tire model beyond the simplified force/torque approximation [IN PROGRESS]</li>
+        <li>Validate ideal state decider constants—currently checked by eye on the ideal state track map (vibe-based ideal state and what defines a corner vs. a straight) [IN PROGRESS]</li>
+        <li>Quantify impact on lap time and competition points [IN PROGRESS]</li>
+        <li><strong>Test Plan:</strong> Execute structured testing to validate model assumptions and tuning recommendations [IN PROGRESS]</li>
+      </ul>
+    </section>
+
+  </main>
+
 </body>
 </html>
+```[cite: 12, 13]

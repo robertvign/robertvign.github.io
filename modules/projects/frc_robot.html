@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FRC Robot (Spark Youth Robotics 8729) — Robert Vigneron</title>
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #f6f4ef;
+      color: #242422;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: #0f766e;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* ---------- Top Bar ---------- */
+    #Links {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      padding: 0.9rem 2rem;
+      background: #242422;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    #centerButtons {
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+    }
+
+    #centerButtons img {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+      filter: brightness(0) invert(1);
+      opacity: 0.88;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    #centerButtons img:hover {
+      opacity: 1;
+      transform: translateY(-1px);
+    }
+
+    #back {
+      color: #d6d3cd;
+      font-size: 0.92rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    #back:hover {
+      color: #ffffff;
+    }
+
+    /* ---------- Layout ---------- */
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 2.25rem 1.75rem 3.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    /* ---------- Header ---------- */
+    .projectHeader {
+      background: #fcfbf8;
+      border-radius: 12px;
+      border: 1px solid #e4dfd5;
+      padding: 1.6rem 1.75rem;
+    }
+
+    .projectTitle {
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: #1f1f1d;
+      margin: 0 0 0.35rem 0;
+      letter-spacing: -0.02em;
+    }
+
+    .projectMeta {
+      color: #0f766e;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .projectDesc ul {
+      padding-left: 1.25rem;
+      margin: 0;
+    }
+
+    .projectDesc li {
+      margin-bottom: 0.4rem;
+      line-height: 1.45;
+      color: #292524;
+      font-size: 0.96rem;
+    }
+
+    .projectDesc li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* ---------- Update Section ---------- */
+    .update {
+      background: #fcfbf8;
+      border-radius: 12px;
+      border: 1px solid #e4dfd5;
+      padding: 1.45rem 1.65rem;
+      margin: 0;
+    }
+
+    .updateTitle {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 0 0 0.65rem 0;
+      color: #1f1f1d;
+      padding-left: 0.7rem;
+      border-left: 4px solid #0f766e;
+    }
+
+    .update p {
+      line-height: 1.5;
+      font-size: 0.96rem;
+      color: #292524;
+      margin: 0 0 1rem 0;
+    }
+
+    .update p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* ---------- Image Grid ---------- */
+    .imageGrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+
+    .imageCard {
+      background: #ebe6dc;
+      border-radius: 10px;
+      border: 1px solid #e4dfd5;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .imageCard img {
+      width: 100%;
+      height: 220px;
+      object-fit: contain;
+      background-color: #ebe6dc;
+      display: block;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .imageCard img:hover {
+      transform: scale(1.02);
+    }
+
+    .caption {
+      font-size: 0.85rem;
+      padding: 0.6rem 0.75rem;
+      text-align: center;
+      color: #57534e;
+      background: #fcfbf8;
+      border-top: 1px solid #e4dfd5;
+      margin-top: auto;
+    }
+
+    /* ---------- Image Popup ---------- */
+    #imageModal {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      inset: 0;
+      background: rgba(36, 36, 34, 0.9);
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+    }
+
+    #imageModal img {
+      max-width: 95%;
+      max-height: 92%;
+      border-radius: 12px;
+      background: #fcfbf8;
+      border: 1px solid #e4dfd5;
+      object-fit: contain;
+    }
+
+    #closeModal {
+      position: absolute;
+      top: 18px;
+      right: 28px;
+      font-size: 2.4rem;
+      color: #ffffff;
+      cursor: pointer;
+      font-weight: bold;
+      line-height: 1;
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 900px) {
+      #Links {
+        padding: 0.8rem 1.25rem;
+      }
+
+      .container {
+        padding: 1.5rem 1.25rem 2.75rem;
+        gap: 1.25rem;
+      }
+
+      .projectTitle {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="Links">
+    <div id="centerButtons">
+      <a href="../../resume.pdf"><img src="../../graphics/resume.png" alt="Resume"></a>
+      <a href="https://github.com/robertvign"><img src="../../graphics/github.png" alt="GitHub"></a>
+      <a href="https://www.linkedin.com/in/robert-vigneron-702592268/">
+        <img src="../../graphics/linkedin.png" alt="LinkedIn">
+      </a>
+    </div>
+
+    <div id="back" onclick="document.location='../../index.html#projects'">
+      &larr; back
+    </div>
+  </div>
+
+  <div class="container">
+
+    <div class="projectHeader">
+      <h1 class="projectTitle">FRC Robot (Spark Youth Robotics 8729)</h1>
+      <div class="projectMeta">January 2025 &ndash; April 2025 &bull; Onshape, SolidWorks, Drivetrain, Mechanisms, Manufacturing</div>
+      <div class="projectDesc">
+        <ul>
+          <li>Designed full robot architecture in Onshape, covering drivetrain, intake, outtake, and elevator subsystems</li>
+          <li>Built a custom claw with two brushless motors driving two flywheel shafts to score two types of game elements, supported by polycarbonate side panels and aluminum extrusion framing</li>
+          <li>Led manufacturing and assembly across a 14-week build cycle with 30+ students, finishing 18/50 at provincials (out of 148 teams) with a 52% season performance improvement across 40+ matches</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="update">
+      <h2 class="updateTitle">Architecture &amp; Subsystem Design</h2>
+      <p>
+        Led the mechanical architecture in Onshape and SolidWorks across the drivetrain, intake, outtake, and elevator. Designed a custom outtake claw using two brushless motors and two flywheel shafts to handle two game elements cleanly, integrated with aluminum extrusion structure and polycarbonate side panels.
+      </p>
+      <div class="imageGrid">
+        <div class="imageCard">
+          <img src="../../graphics/scrolling/FRC.JPG" alt="FRC 8729 robot on competition field">
+          <div class="caption">FRC 8729 competition robot</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="update">
+      <h2 class="updateTitle">Manufacturing, Assembly &amp; Team Leadership</h2>
+      <p>
+        Guided 30+ students through CAD, prototyping, fabrication, and full-robot integration over a 14-week build season. Hands-on shop work included cutting and drilling aluminum extrusions, 3D printing custom brackets and guides, assembling swerve drive modules, and bringing all subsystems together for match testing.
+      </p>
+    </div>
+
+    <div class="update">
+      <h2 class="updateTitle">Competition Results</h2>
+      <p>
+        Competed across 40+ matches with a 52% improvement in season performance, finishing 18th out of 50 teams at the provincial championship (148 teams province-wide).
+      </p>
+    </div>
+
+  </div>
+
+  <!-- Image Modal -->
+  <div id="imageModal">
+    <span id="closeModal">&times;</span>
+    <img id="modalImage" src="" alt="Expanded view">
+  </div>
+
+  <script>
+    const modal = document.getElementById("imageModal");
+    const modalImg = document.getElementById("modalImage");
+    const closeBtn = document.getElementById("closeModal");
+
+    document.querySelectorAll(".imageCard img").forEach(img => {
+      img.addEventListener("click", () => {
+        modal.style.display = "flex";
+        modalImg.src = img.src;
+        modalImg.alt = img.alt;
+      });
+    });
+
+    closeBtn.addEventListener("click", () => {
+      modal.style.display = "none";
+    });
+
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) {
+        modal.style.display = "none";
+      }
+    });
+  </script>
+
+</body>
+</html>
